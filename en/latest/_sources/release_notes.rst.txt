@@ -2,11 +2,95 @@
 PUDL Release Notes
 =======================================================================================
 
+.. _release-v2026.12.0:
+
+---------------------------------------------------------------------------------------
+v2026.12.X (2026-12-XX)
+---------------------------------------------------------------------------------------
+
+Enhancements
+^^^^^^^^^^^^
+
+New Data
+^^^^^^^^
+
+Expanded Data Coverage
+^^^^^^^^^^^^^^^^^^^^^^
+
+EIA-860M
+~~~~~~~~
+
+* Added Puerto Rico generators to the :ref:`core_eia860m__changelog_generators` table.
+  Previously the Puerto Rico tabs of EIA-860M were only included in the EIA-860 tables.
+  See issue :issue:`5370` and PR :pr:`5769`.
+  The EIA-860 data source page now notes that the August through November 2018
+  EIA-860M spreadsheets lack a Puerto Rico retired generators tab.
+
+EIA-861
+~~~~~~~~
+
+* :ref:`core_eia861__yearly_distribution_systems` now covers 2013-2015 as well as 2016
+  onward. The raw files were always in the archives, but our metadata marked them as
+  missing, so about 5,900 rows were never extracted. See :issue:`5289` and :pr:`5724`.
+
+Documentation
+^^^^^^^^^^^^^
+
+* Added data source page for :doc:`EPA MATS <data_sources/epamats>`.
+
+New Data Tests & Validations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Added accounting validation tests for ``core_rus12__yearly_balance_sheet_assets`` and
+  ``out_rus12__yearly_balance_sheet_assets`` to check that balance sheet components sum
+  to their reported totals. See issue :issue:`5728` and PR :pr:`5749`.
+* Validated that the margins and equities, long-term debt, noncurrent obligations,
+  current and accrued liabilities, and total liabilities and other credits in
+  :ref:`core_rus7__yearly_balance_sheet_liabilities` and
+  :ref:`out_rus7__yearly_balance_sheet_liabilities` equal the sum of their
+  subcomponents. Unapplied payments are subtracted from total long-term debt. See
+  issue :issue:`5760` and PR :pr:`5762`.
+* Unit tests check that the mapping files of each CSV and Excel dataset agree with each
+  other, and list the mapping that is still unfinished. An integration test checks that
+  the working and mapped partitions are all in the raw archives. See :issue:`5289` and
+  :pr:`5724`.
+
+Bug Fixes & Data Cleaning
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Performance Improvements
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+Developer Experience
+^^^^^^^^^^^^^^^^^^^^
+
+* The files that map the layout of raw spreadsheets and CSVs to our column names are now
+  change logs: a year only needs a row if its layout differs from the year before. Only
+  working partitions are filled in, ``file_map.csv`` lists every year that is mapped,
+  and ``-1`` marks data that doesn't exist. Extractors now take their metadata as a
+  constructor argument. See :issue:`5289` and :pr:`5724`.
+* Pyrefly type checking and a minimum of 80% type coverage are now required, enforced
+  by new ``pyrefly-check`` and ``pyrefly-coverage`` pre-commit hooks and a
+  ``ci-pyrefly`` GitHub Actions job (pre-commit.ci can't run them). The CI logs also
+  summarize the baselined errors and remaining typing gaps. See :pr:`5783`.
+
 .. _release-v2026.11.0:
 
 ---------------------------------------------------------------------------------------
-v2026.11.0 (2026-11-XX)
+v2026.11.0 (2026-11-10)
 ---------------------------------------------------------------------------------------
+
+This is a regular quarterly PUDL release, with updates to
+EIA-860m, EIA-923, EIA-930, EPA CEMS, EPA MATS, and the EIA Bulk API data,
+plus a ton of other incidental updates.
+
+This release upgrades PUDL dependencies to Pandas 3, DuckDB 2, Polars 2, and Splink 5.
+The upgrade to Pandas 3 came with some bonus bugfixes.
+
+We've also got better data validation tests for FERC EQR and RUS,
+and a pile of bug fixes in RUS, EIA-861, EIA-176, and the EIA-860m changelog.
+
+See below for details.
 
 Enhancements
 ^^^^^^^^^^^^
@@ -18,9 +102,6 @@ Enhancements
   and ``hash`` entries. Each quarterly FERC EQR archive is now verified against the md5
   checksum in its Zenodo metadata, and downloading archives from remote storage
   requires setting ``PUDL_FERCEQR_ALLOW_DOWNLOADS``. See :issue:`5279` and :pr:`5693`.
-
-New Data
-^^^^^^^^
 
 Expanded Data Coverage
 ^^^^^^^^^^^^^^^^^^^^^^
@@ -74,6 +155,12 @@ FERC CID
 * Updated the FERC company identifiers to the October 2026 release. See issue
   :issue:`5742` and PR :pr:`5743`.
 
+FERC EQR
+~~~~~~~~
+
+* Added full 2026Q3 data for :doc:`FERC EQR <data_sources/ferceqr>`. See issue
+  :issue:`5745` and PR :pr:`5746`.
+
 FERC Forms 2 and 6
 ~~~~~~~~~~~~~~~~~~
 
@@ -87,9 +174,6 @@ PHMSA
 
 * Updated the raw :doc:`PHMSA <data_sources/phmsagas>` archive with revised records.
   Coverage still ends with 2025. See issue :issue:`5742` and PR :pr:`5743`.
-
-Documentation
-^^^^^^^^^^^^^
 
 New Data Tests & Validations
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -175,9 +259,12 @@ Bug Fixes & Data Cleaning
   It also removes empty ``valid_until_date`` intervals, and ensures every series ends
   on the same date -- one month past the entity's final report date. See :issue:`5730`
   and :pr:`5731`.
-
-Performance Improvements
-^^^^^^^^^^^^^^^^^^^^^^^^
+* Fixed downstream effects of the FERC EQR datapackage refactor. PUDL ``sources`` again
+  list sources without tables (e.g. ``ferc2``), stale resource source IDs (``rus``,
+  ``ferc``, ``censusdp1``) were corrected, ``censuspep`` and ``eia860m`` were added
+  where used, and ``eiawater`` and ``mshamines`` moved to ``pudl-archiver``. Production
+  FERC EQR builds now also redeploy the Eel Hole data viewer, as PUDL builds do. See
+  :pr:`5746`.
 
 Developer Experience
 ^^^^^^^^^^^^^^^^^^^^

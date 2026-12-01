@@ -1,6 +1,6 @@
 # PUDL
 
-> PUDL 2026.10.1.dev34 documentation
+> PUDL 2025.11.1.dev514 documentation
 
 
 2016-2026, Catalyst Cooperative, CC-BY-4.0
@@ -9,11 +9,7 @@
 
 - [The Public Utility Data Liberation Project](index.html.md): PUDL (pronounced puddle) is a data processing pipeline created by Catalyst Cooperative that cleans, ...
 - [Data Resources](data.html.md): &#42; PUDL Data Viewer
-- [Data Dictionaries](data_dictionaries/index.html.md): The PUDL data dictionary provides detailed metadata for the tables
-- [PUDL Data Dictionary](data_dictionaries/pudl_db.html.md): The following data tables have been cleaned and transformed by our ETL process.
-- [Raw FERC Form 1 Data Dictionary](data_dictionaries/ferc1_db.html.md): We have mapped the Visual FoxPro DBF files to their corresponding FERC Form 1
-- [PUDL Code Metadata](data_dictionaries/codes_and_labels.html.md): The following tables map from codes used in raw data to labels used in the PUDL database.
-- [PUDL Usage Warnings](data_dictionaries/usage_warnings.html.md): The following warnings apply to one or more tables in PUDL. This page tabulates
+- [PUDL Data Dictionary](data_dictionaries/pudl_db.html.md): The PUDL data dictionary provides detailed metadata for the tables in the PUDL database.
 - [Data Sources](data_sources/index.html.md): The following data sources serve as the foundation for our data pipeline.
 - [Census DP1 – Profile of General Demographic Characteristics](data_sources/censusdp1tract.html.md): | Source URL                      | https://www.census.gov/geographies/mapping-files/2010/geo/tiger-...
 - [Population Estimates Program's (PEP) Federal Information Processing Series (FIPS) Codes](data_sources/censuspep.html.md): | Source URL                      | https://www.census.gov/geographies/reference-files/2023/demo/pop...
@@ -27,6 +23,7 @@
 - [EIA Annual Energy Outlook (AEO)](data_sources/eiaaeo.html.md): | Source URL                      | https://www.eia.gov/outlooks/aeo/                               ...
 - [EPA CAMD to EIA Power Sector Data Crosswalk](data_sources/epacamd_eia.html.md): | Source URL                      | https://github.com/USEPA/camd-eia-crosswalk                     ...
 - [EPA Hourly Continuous Emission Monitoring System (CEMS)](data_sources/epacems.html.md): | Source URL                      | https://campd.epa.gov/                                          ...
+- [EPA MATS – Mercury and Air Toxics Standards](data_sources/epamats.html.md): | Source URL                      | https://www.epa.gov/stationary-sources-air-pollution/mercury-and...
 - [FERC Form 1 – Annual Report of Major Electric Utilities](data_sources/ferc1.html.md): | Source URL                      | https://www.ferc.gov/industries-data/electric/general-informatio...
 - [FERC Form 714 – Annual Electric Balancing Authority Area and Planning Area Report](data_sources/ferc714.html.md): | Source URL                      | https://www.ferc.gov/industries-data/electric/general-informatio...
 - [FERC Form 920 – Electric Quarterly Report (EQR)](data_sources/ferceqr.html.md): | Source URL                      | https://www.ferc.gov/industries-data/electric/power-sales-and-ma...
@@ -39,6 +36,10 @@
 - [Vibrant Clean Energy Resource Adequacy Renewable Energy (RARE) Power Dataset](data_sources/vcerare.html.md): | Source URL                      | https://vibrantcleanenergy.com/products/datasets/               ...
 - [Other Data in PUDL](data_sources/other_data.html.md): This page describes minor datasets that are included in PUDL, datasets from which we’ve
 - [High Priority Target Datasets](data_sources/future_data.html.md): This page lists datasets that we’ve identified for future integration into PUDL,
+- [Other Data Dictionaries](data_dictionaries/index.html.md): Certain raw datasets (e.g. FERC Form 1) require additional effort to process.
+- [Raw FERC Form 1 Data Dictionary](data_dictionaries/ferc1_db.html.md): We have mapped the Visual FoxPro DBF files to their corresponding FERC Form 1
+- [PUDL Code Metadata](data_dictionaries/codes_and_labels.html.md): The following tables map from codes used in raw data to labels used in the PUDL database.
+- [PUDL Usage Warnings](data_dictionaries/usage_warnings.html.md): The following warnings apply to one or more tables in PUDL. This page tabulates
 - [Data Access](data_access.html.md): We publish the PUDL pipeline outputs in several ways to serve different users and use
 - [Methodology](methodology/index.html.md): This section of the PUDL documentation describes our methodologies for more involved
 - [Entity Resolution](methodology/entity_resolution.html.md): Many of the datasets PUDL processes report the same information about individual
@@ -103,6 +104,7 @@
 - [pudl.dbt_schema](autoapi/pudl/dbt_schema/index.html.md): Define dbt schema types and merging logic.
 - [pudl.definitions](autoapi/pudl/definitions/index.html.md): Stable Dagster code location module for dg-compatible loading.
 - [pudl.deploy](autoapi/pudl/deploy/index.html.md): Deployment helpers for publishing PUDL build artifacts and services.
+- [pudl.deploy.github](autoapi/pudl/deploy/github/index.html.md): Helpers for triggering GitHub Actions workflows from deployment code.
 - [pudl.deploy.pudl](autoapi/pudl/deploy/pudl/index.html.md): Distribute PUDL ETL outputs to cloud storage and update git branches.
 - [pudl.deploy.s3_transfer](autoapi/pudl/deploy/s3_transfer/index.html.md): Fast bulk uploads to, and server-side copies within, Amazon S3.
 - [pudl.deploy.zenodo_metadata](autoapi/pudl/deploy/zenodo_metadata/index.html.md): Gather Zenodo deposition metadata for a PUDL data release from repo sources.
@@ -284,4 +286,4 @@
 - [Managing External Contributions](dev/managing_external_contributions.html.md): Looking to contribute to PUDL? The guidelines for external contributors can be found at
 - [Contributing to PUDL](CONTRIBUTING.html.md): Welcome! We’re excited that you’re interested in contributing to the Public Utility
 - [Catalyst Cooperative Code of Conduct](code_of_conduct.html.md): In the interest of fostering an open and welcoming environment, we as
-- [PUDL Release Notes](release_notes.html.md): &#42; Standardized how distributed &#96;datapackage.json&#96; descriptors are produced. FERC EQR
+- [PUDL Release Notes](release_notes.html.md): &#42; Added Puerto Rico generators to the core_eia860m&#95;&#92;&#95;changelog_generators table.

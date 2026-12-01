@@ -1,8 +1,80 @@
 # PUDL Release Notes
 
+<a id="release-v2026-12-0"></a>
+
+## v2026.12.X (2026-12-XX)
+
+### Enhancements
+
+### New Data
+
+### Expanded Data Coverage
+
+#### EIA-860M
+
+* Added Puerto Rico generators to the [core_eia860m_\_changelog_generators](data_dictionaries/pudl_db.html.md#core-eia860m-changelog-generators) table.
+  Previously the Puerto Rico tabs of EIA-860M were only included in the EIA-860 tables.
+  See issue [#5370](https://github.com/catalyst-cooperative/pudl/issues/5370) and PR [#5769](https://github.com/catalyst-cooperative/pudl/pull/5769).
+  The EIA-860 data source page now notes that the August through November 2018
+  EIA-860M spreadsheets lack a Puerto Rico retired generators tab.
+
+#### EIA-861
+
+* [core_eia861_\_yearly_distribution_systems](data_dictionaries/pudl_db.html.md#core-eia861-yearly-distribution-systems) now covers 2013-2015 as well as 2016
+  onward. The raw files were always in the archives, but our metadata marked them as
+  missing, so about 5,900 rows were never extracted. See [#5289](https://github.com/catalyst-cooperative/pudl/issues/5289) and [#5724](https://github.com/catalyst-cooperative/pudl/pull/5724).
+
+### Documentation
+
+* Added data source page for [EPA MATS](data_sources/epamats.html.md).
+
+### New Data Tests & Validations
+
+* Added accounting validation tests for `core_rus12__yearly_balance_sheet_assets` and
+  `out_rus12__yearly_balance_sheet_assets` to check that balance sheet components sum
+  to their reported totals. See issue [#5728](https://github.com/catalyst-cooperative/pudl/issues/5728) and PR [#5749](https://github.com/catalyst-cooperative/pudl/pull/5749).
+* Validated that the margins and equities, long-term debt, noncurrent obligations,
+  current and accrued liabilities, and total liabilities and other credits in
+  [core_rus7_\_yearly_balance_sheet_liabilities](data_dictionaries/pudl_db.html.md#core-rus7-yearly-balance-sheet-liabilities) and
+  [out_rus7_\_yearly_balance_sheet_liabilities](data_dictionaries/pudl_db.html.md#out-rus7-yearly-balance-sheet-liabilities) equal the sum of their
+  subcomponents. Unapplied payments are subtracted from total long-term debt. See
+  issue [#5760](https://github.com/catalyst-cooperative/pudl/issues/5760) and PR [#5762](https://github.com/catalyst-cooperative/pudl/pull/5762).
+* Unit tests check that the mapping files of each CSV and Excel dataset agree with each
+  other, and list the mapping that is still unfinished. An integration test checks that
+  the working and mapped partitions are all in the raw archives. See [#5289](https://github.com/catalyst-cooperative/pudl/issues/5289) and
+  [#5724](https://github.com/catalyst-cooperative/pudl/pull/5724).
+
+### Bug Fixes & Data Cleaning
+
+### Performance Improvements
+
+### Developer Experience
+
+* The files that map the layout of raw spreadsheets and CSVs to our column names are now
+  change logs: a year only needs a row if its layout differs from the year before. Only
+  working partitions are filled in, `file_map.csv` lists every year that is mapped,
+  and `-1` marks data that doesn’t exist. Extractors now take their metadata as a
+  constructor argument. See [#5289](https://github.com/catalyst-cooperative/pudl/issues/5289) and [#5724](https://github.com/catalyst-cooperative/pudl/pull/5724).
+* Pyrefly type checking and a minimum of 80% type coverage are now required, enforced
+  by new `pyrefly-check` and `pyrefly-coverage` pre-commit hooks and a
+  `ci-pyrefly` GitHub Actions job (pre-commit.ci can’t run them). The CI logs also
+  summarize the baselined errors and remaining typing gaps. See [#5783](https://github.com/catalyst-cooperative/pudl/pull/5783).
+
 <a id="release-v2026-11-0"></a>
 
-## v2026.11.0 (2026-11-XX)
+## v2026.11.0 (2026-11-10)
+
+This is a regular quarterly PUDL release, with updates to
+EIA-860m, EIA-923, EIA-930, EPA CEMS, EPA MATS, and the EIA Bulk API data,
+plus a ton of other incidental updates.
+
+This release upgrades PUDL dependencies to Pandas 3, DuckDB 2, Polars 2, and Splink 5.
+The upgrade to Pandas 3 came with some bonus bugfixes.
+
+We’ve also got better data validation tests for FERC EQR and RUS,
+and a pile of bug fixes in RUS, EIA-861, EIA-176, and the EIA-860m changelog.
+
+See below for details.
 
 ### Enhancements
 
@@ -13,8 +85,6 @@
   and `hash` entries. Each quarterly FERC EQR archive is now verified against the md5
   checksum in its Zenodo metadata, and downloading archives from remote storage
   requires setting `PUDL_FERCEQR_ALLOW_DOWNLOADS`. See [#5279](https://github.com/catalyst-cooperative/pudl/issues/5279) and [#5693](https://github.com/catalyst-cooperative/pudl/pull/5693).
-
-### New Data
 
 ### Expanded Data Coverage
 
@@ -59,6 +129,11 @@
 * Updated the FERC company identifiers to the October 2026 release. See issue
   [#5742](https://github.com/catalyst-cooperative/pudl/issues/5742) and PR [#5743](https://github.com/catalyst-cooperative/pudl/pull/5743).
 
+#### FERC EQR
+
+* Added full 2026Q3 data for [FERC EQR](data_sources/ferceqr.html.md). See issue
+  [#5745](https://github.com/catalyst-cooperative/pudl/issues/5745) and PR [#5746](https://github.com/catalyst-cooperative/pudl/pull/5746).
+
 #### FERC Forms 2 and 6
 
 * Re-archived the raw [FERC Form 2](data_sources/other_data.html.md#data-ferc2) and [FERC Form 6](data_sources/other_data.html.md#data-ferc6) XBRL data. Coverage still ends with 2025. This data is converted to
@@ -69,8 +144,6 @@
 
 * Updated the raw [PHMSA](data_sources/phmsagas.html.md) archive with revised records.
   Coverage still ends with 2025. See issue [#5742](https://github.com/catalyst-cooperative/pudl/issues/5742) and PR [#5743](https://github.com/catalyst-cooperative/pudl/pull/5743).
-
-### Documentation
 
 ### New Data Tests & Validations
 
@@ -154,8 +227,12 @@
   It also removes empty `valid_until_date` intervals, and ensures every series ends
   on the same date – one month past the entity’s final report date. See [#5730](https://github.com/catalyst-cooperative/pudl/issues/5730)
   and [#5731](https://github.com/catalyst-cooperative/pudl/pull/5731).
-
-### Performance Improvements
+* Fixed downstream effects of the FERC EQR datapackage refactor. PUDL `sources` again
+  list sources without tables (e.g. `ferc2`), stale resource source IDs (`rus`,
+  `ferc`, `censusdp1`) were corrected, `censuspep` and `eia860m` were added
+  where used, and `eiawater` and `mshamines` moved to `pudl-archiver`. Production
+  FERC EQR builds now also redeploy the Eel Hole data viewer, as PUDL builds do. See
+  [#5746](https://github.com/catalyst-cooperative/pudl/pull/5746).
 
 ### Developer Experience
 
